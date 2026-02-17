@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Project custom properties and small helpers */
+:root {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-primary-dark: #0B2D72;
+    --color-secondary-light: #F6E7BC;
+    --color-accent-blue: #0AC4E0;
+    --color-accent-dark-blue: #0992C2;
+}
+
+/* Keep any additional custom CSS below */
