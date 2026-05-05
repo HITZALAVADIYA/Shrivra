@@ -1,0 +1,284 @@
+# shrivra ⚡ - Event Management Platform
+
+## 1. Project Overview
+
+shrivra ⚡ is a Laravel-based event management platform designed for organizers, managers, and attendees. It provides tools to create and manage events, register participants, track analytics, and manage user roles and permissions.
+
+The system helps teams, administrators, and clients organize events efficiently, securely, and professionally.
+
+---
+
+## 2. Features
+
+- Event creation, editing, and deletion
+- Participant registration and management
+- Role-based access control (Admin, User)
+- User authentication and profile management
+- Dashboard views with analytics and charts
+- Email notifications for event-related updates
+- Search and filtering for events and participants
+- Responsive UI built with Tailwind CSS and Alpine.js
+- RESTful routes for API consumption
+
+---
+
+## 3. Admin Features
+
+- Full CRUD operations for events and users
+- Manage admin accounts and assign roles
+- Access platform-wide analytics and reports
+- Configure system settings
+- Moderate participants and events
+- Run maintenance and platform-level tasks
+
+---
+
+## 4. User Features
+
+- Secure registration and login
+- Browse and join public events
+- View personal dashboard and joined events
+- Edit profile and notification preferences
+- Receive email notifications for event updates
+
+---
+
+## 5. Authentication System
+
+Built using Laravel authentication (guards, providers, password hashing).
+
+- Login, register, and password reset implemented in `resources/views/auth`
+- Passwords hashed using Laravel Hash facade (bcrypt/argon2)
+- Email verification and password reset configured in `config/mail.php`
+- OAuth and Two-Factor Authentication can be integrated if required
+
+---
+
+## 6. Role-Based Access Control (RBAC)
+
+Roles stored in the "role" column of the users table.
+
+### Default Roles:
+- `admin` - Full system access
+- `user` - Standard user access
+
+### Access Control Implemented Using:
+- Middleware (auth, can, custom role middleware)
+- Policies (`app/Policies/EventPolicy.php`)
+- Blade directives (@auth, @can)
+
+---
+
+## 7. Database Structure
+
+### Key Tables:
+| Table | Description |
+|-------|-------------|
+| users | User records, roles, emails, hashed passwords, notification preferences |
+| events | Event metadata (title, description, date/time, location, category, organizer_id) |
+| event_user | Pivot table for event registrations |
+| clientes | Optional domain-specific table |
+| pedidos | Optional domain-specific table |
+
+### Important Migrations:
+- `create_users_table.php`
+- `create_events_table.php`
+- `create_event_user_table.php`
+- Additional migrations for roles, location, category, and event date/time
+
+---
+
+## 8. Key Controllers
+
+Located in `app/Http/Controllers/`:
+
+- **AuthController** - Registration, login, password reset
+- **EventController** - Event CRUD operations
+- **DashboardController** - User dashboard
+- **ManagerAnalyticsController** - Manager analytics
+- **PlatformController** - Platform configuration
+- **MonitoringController** - System monitoring
+- **Mail Classes** - EventJoinedMail, EmailNotificationsEnabled
+
+---
+
+## 9. Routes Structure
+
+| File | Description |
+|------|-------------|
+| `routes/web.php` | Main web routes |
+| `routes/api.php` | API routes |
+| `routes/console.php` | Console commands |
+
+### Common Routes:
+- `GET /events` - List events
+- `GET /events/{id}` - View event details
+- `POST /events/{id}/join` - Join event
+- `GET /admin/dashboard` - Admin dashboard
+
+---
+
+## 10. Middleware
+
+Located in `app/Http/Middleware/`:
+
+- **Authentication enforcement** - Protect routes
+- **Role verification** - Check user roles
+- **Admin routes protection** - Admin-only access
+- **Session and request handling** - CSRF protection
+
+Middleware registered in `app/Http/Kernel.php`.
+
+---
+
+## 11. Folder Structure
+
+```
+app/              — Core application logic
+bootstrap/        — Framework bootstrap files
+config/           — Configuration files
+database/         — Migrations and seeders
+public/           — Entry point (index.php, favicon, assets)
+resources/        — Blade views, CSS, JS
+routes/           — Route definitions
+storage/          — Logs and cache
+tests/            — Unit and feature tests
+vendor/           — Composer dependencies
+```
+
+---
+
+## 12. Installation Steps
+
+### Prerequisites:
+- PHP 8.1+
+- Composer
+- Node.js & npm
+- MySQL / MariaDB / SQLite
+
+### Installation:
+
+```
+bash
+# Clone and navigate
+git clone <repository-url>
+cd shrivra
+
+# Install dependencies
+composer install
+npm install
+
+# Setup environment
+cp .env.example .env
+php artisan key:generate
+
+# Configure database and mail in .env
+
+# Run migrations
+php artisan migrate
+
+# Build frontend
+npm run dev
+
+# Start server
+php artisan serve
+```
+
+Visit: **http://localhost:8000**
+
+---
+
+## 13. Environment Setup Example (.env)
+
+```
+env
+APP_NAME="shrivra ⚡"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=shrivra_db
+DB_USERNAME=root
+DB_PASSWORD=
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.example.com
+MAIL_PORT=587
+MAIL_USERNAME=your_user
+MAIL_PASSWORD=your_pass
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=no-reply@shrivra.com
+MAIL_FROM_NAME="shrivra ⚡"
+```
+
+---
+
+## 14. Post-Installation Commands
+
+```
+bash
+# Run migrations and seeders
+php artisan migrate
+php artisan db:seed
+
+# Clear caches
+php artisan config:clear
+php artisan cache:clear
+php artisan route:clear
+php artisan view:clear
+
+# Production optimization
+composer install --optimize-autoloader --no-dev
+php artisan config:cache
+php artisan route:cache
+npm run build
+```
+
+---
+
+## 15. Testing
+
+```
+bash
+php artisan test
+# or
+./vendor/bin/phpunit
+```
+
+---
+
+## 16. Deployment Notes
+
+- Set `APP_DEBUG=false` in production
+- Set correct permissions for `storage/` and `bootstrap/cache/`
+- Configure cron job for scheduler:
+
+```
+bash
+php /path/to/artisan schedule:run >> /dev/null 2>&1
+```
+
+---
+
+## 17. Troubleshooting
+
+- Check `storage/logs/laravel.log`
+- Clear caches using artisan commands
+- Verify database configuration in `.env`
+- Hard refresh browser if favicon not updating
+
+---
+
+## 18. Extensibility
+
+- Use Policies and Gates for advanced permissions
+- Implement Queues for background jobs
+- Use Observers for model events
+- Expand API for mobile or third-party integration
+
+---
+
+**Project Name:** shrivra ⚡

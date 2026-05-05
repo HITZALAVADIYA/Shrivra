@@ -1,0 +1,241 @@
+# File Structure - shrivra ⚡ Event Management Platform
+
+## Root Directory
+```
+.
+├── .editorconfig
+├── .gitattributes
+├── .gitignore
+├── artisan
+├── composer.json
+├── composer.lock
+├── package-lock.json
+├── package.json
+├── phpunit.xml
+├── README.md
+├── TODO.md
+├── vite.config.js
+└── Hit_Z.txt (this file)
+```
+
+## App Directory (app/)
+```
+app/
+├── Http/
+│   ├── Controllers/
+│   │   ├── AuthController.php
+│   │   ├── Controller.php
+│   │   ├── DashboardController.php
+│   │   ├── EventController.php
+│   │   ├── ManagerAnalyticsController.php
+│   │   ├── MonitoringController.php
+│   │   ├── PlatformController.php
+│   │   └── RoutePlanningController.php
+│   └── Middleware/
+│       ├── AdminMiddleware.php
+│       ├── ManagerMiddleware.php
+│       └── VerifyCsrfToken.php
+├── Mail/
+│   ├── EmailNotificationsEnabled.php
+│   └── EventJoinedMail.php
+├── Models/
+│   ├── Cliente.php
+│   ├── Event.php
+│   ├── Pedido.php
+│   └── User.php
+├── Policies/
+│   └── EventPolicy.php
+├── Providers/
+│   └── AppServiceProvider.php
+└── View/
+    └── Components/
+        └── AppLayout.php
+```
+
+## Bootstrap Directory (bootstrap/)
+```
+bootstrap/
+├── app.php
+├── providers.php
+└── cache/
+    └── .gitignore
+```
+
+## Config Directory (config/)
+```
+config/
+├── app.php
+├── auth.php
+├── cache.php
+├── database.php
+├── filesystems.php
+├── logging.php
+├── mail.php
+├── platform.php
+├── queue.php
+├── services.php
+└── session.php
+```
+
+## Database Directory (database/)
+```
+database/
+├── factories/
+│   ├── EventFactory.php
+│   └── UserFactory.php
+├── migrations/
+│   ├── 0001_01_01_000000_create_users_table.php
+│   ├── 0001_01_01_000001_create_cache_table.php
+│   ├── 0001_01_01_000002_create_jobs_table.php
+│   ├── 2026_02_09_120746_add_role_to_users_table.php
+│   ├── 2026_02_09_122434_create_events_table.php
+│   ├── 2026_02_09_122450_create_event_user_table.php
+│   ├── 2026_02_09_170714_add_latitude_longitude_to_events_table.php
+│   ├── 2026_02_09_171736_add_location_to_events_table.php
+│   ├── 2026_02_09_174229_add_category_to_events_table.php
+│   ├── 2026_02_09_180000_add_event_date_time_to_events_table.php
+│   ├── 2026_02_09_200000_hash_plain_text_passwords.php
+│   ├── 2026_02_10_161313_add_email_notifications_to_users_table.php
+│   ├── 2026_02_12_153334_create_clientes_table.php
+│   ├── 2026_02_12_153344_create_pedidos_table.php
+│   ├── 2026_02_12_162147_add_actual_password_to_users_table.php
+│   └── 2026_02_15_000000_add_status_to_users_table.php
+└── seeders/
+    ├── DatabaseSeeder.php
+    └── EventSeeder.php
+```
+
+## Public Directory (public/)
+```
+public/
+├── .htaccess
+├── favicon.ico
+├── favicon.png
+├── index.php
+└── robots.txt
+```
+
+## Resources Directory (resources/)
+```
+resources/
+├── css/
+│   └── app.css
+├── js/
+│   ├── app.js
+│   └── bootstrap.js
+└── views/
+    ├── api-docs.blade.php
+    ├── dashboard.blade.php
+    ├── sample-patch.blade.php
+    ├── welcome.php
+    ├── admin/
+    │   ├── dashboard.blade.php
+    │   ├── event/
+    │   │   ├── add.blade.php
+    │   │   └── edit.blade.php
+    │   ├── events/
+    │   │   └── analytics.blade.php
+    │   ├── manage-admins/
+    │   │   ├── create.blade.php
+    │   │   └── index.blade.php
+    │   ├── manage-users/
+    │   │   └── index.blade.php
+    │   └── platform-control/
+    │       ├── edit.blade.php
+    │       └── index.blade.php
+    ├── auth/
+    │   ├── edit-profile.blade.php
+    │   ├── login.blade.php
+    │   ├── profile.blade.php
+    │   ├── register.blade.php
+    │   └── settings.blade.php
+    ├── components/
+    │   └── app-layout.blade.php
+    ├── emails/
+    │   ├── event_joined.blade.php
+    │   └── notifications_enabled.blade.php
+    ├── event/
+    │   └── join.blade.php
+    ├── events/
+    │   ├── index.blade.php
+    │   └── show.blade.php
+    ├── layouts/
+    │   └── app.blade.php
+    ├── manager/
+    │   ├── dashboard.blade.php
+    │   ├── event/
+    │   │   ├── add.blade.php
+    │   │   └── edit.blade.php
+    │   └── events/
+    │       └── analytics.blade.php
+    ├── monitoring/
+    │   └── index.blade.php
+    ├── partials/
+    │   ├── dashboard/
+    │   │   └── hero.blade.php
+    │   ├── header.blade.php
+    │   ├── main.blade.php
+    │   └── sidebar.blade.php
+    └── user/
+        └── dashboard.blade.php
+```
+
+## Routes Directory (routes/)
+```
+routes/
+├── api.php
+├── console.php
+└── web.php
+```
+
+## Storage Directory (storage/)
+```
+storage/
+├── app/
+│   └── .gitignore
+├── framework/
+│   ├── cache/
+│   │   └── .gitignore
+│   ├── sessions/
+│   │   └── .gitignore
+│   └── testing/
+│       └── .gitignore
+└── logs/
+    └── .gitignore
+```
+
+## Tests Directory (tests/)
+```
+tests/
+├── Feature/
+│   ├── EventStoreTest.php
+│   ├── EventUpdateTest.php
+│   ├── ExampleTest.php
+│   └── RegistrationTest.php
+├── Unit/
+│   └── ExampleTest.php
+└── TestCase.php
+```
+
+## Image Directory (image/)
+```
+image/
+├── favicon.png
+└── logo.png
+```
+
+## Summary Statistics
+- Total Top-Level Items: 15
+- App Subdirectories: 5 (Http, Mail, Models, Policies, Providers)
+- Config Files: 11
+- Database Migrations: 16
+- Controllers: 8
+- Models: 4
+- Middleware: 3
+- Mail Classes: 2
+- View Files: 40+
+- Test Files: 6
+
+---
+
+Project: shrivra ⚡ - Event Management Platform
